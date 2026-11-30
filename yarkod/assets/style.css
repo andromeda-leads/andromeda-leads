@@ -102,8 +102,8 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 .hero-note{font-size:15.5px;color:var(--muted);line-height:1.55;margin-top:14px;max-width:34em}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(24px,2.6vw,36px)}
 .hero-media{margin-top:4px}
-.ribbon{position:relative;overflow:hidden;border:1px solid var(--line2);background:#F2F2EF;
-  aspect-ratio:5/4}
+.ribbon{position:relative;overflow:hidden;border:1px solid var(--line2);background:#0B0C10;
+  aspect-ratio:16/9}
 .ribbon img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);
   transition:transform .9s var(--ease);will-change:transform}
 .ribbon:hover img{transform:scale(1.05)}
@@ -265,7 +265,7 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 .cpoint p{font-size:14.5px;color:var(--muted);line-height:1.5}
 .band{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:start;
   max-width:var(--maxw);margin:clamp(32px,4vw,56px) auto 0;padding:0 var(--pad)}
-.band figure{overflow:hidden;background:#EDEDE8;aspect-ratio:4/3}
+.band figure{overflow:hidden;background:#EDEDE8;aspect-ratio:16/9}
 .band img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);
   transition:transform 1.2s var(--ease)}
 .band figure:hover img{transform:scale(1.08)}
@@ -444,4 +444,123 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
   .pstep::before{width:100%}
+}
+
+
+/* ---------- заставка: видео вместо статичной ленты ---------- */
+.ribbon-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  background:#0B0C10;transition:transform .9s var(--ease);will-change:transform}
+.ribbon.is-paused .ribbon-video{transform:scale(1)}
+.hero-cap{margin-top:10px;font-size:12px;letter-spacing:.06em;color:var(--soft)}
+.rib-play{position:absolute;right:12px;bottom:12px;z-index:3;height:38px;padding:0 14px;
+  border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(11,12,16,.62);
+  color:#fff;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(6px)}
+.rib-play:hover{background:rgba(230,0,18,.85);border-color:transparent}
+.no-video .ribbon-video{display:none}
+.no-video .ribbon::before{content:"";position:absolute;inset:0;
+  background:url("img/hero_poster.jpg") center/cover no-repeat;z-index:0}
+
+/* ---------- карта обработки обращений ---------- */
+.mapfig{margin-top:clamp(22px,2.6vw,34px);border:1px solid var(--line2);background:#FBFBF9}
+.map-open{display:block;position:relative;width:100%;padding:0;border:0;background:none;
+  cursor:zoom-in;font:inherit;color:inherit}
+.map-open img{display:block;width:100%;height:auto}
+.map-open:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.map-hint{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;
+  height:40px;padding:0 16px;border-radius:8px;background:rgba(23,25,28,.92);color:#fff;
+  font-size:13.5px;transition:background .16s}
+.map-open:hover .map-hint{background:var(--red)}
+.mapfig figcaption{padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.map-foot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(20px,3vw,48px);margin-top:clamp(20px,2.4vw,30px)}
+.map-legend{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--ink2)}
+.map-legend li{display:inline-flex;align-items:center;gap:9px}
+.sym{display:inline-block;flex:0 0 auto;width:11px;height:11px}
+.sym.dot{border-radius:50%;background:#1B7F4B}
+.sym.ring{border-radius:50%;border:1.5px solid var(--soft)}
+.sym.diamond{width:10px;height:10px;border:1.5px solid var(--ink2);transform:rotate(45deg)}
+.sym.square{border:1.5px solid var(--soft)}
+.sym.line{width:22px;height:0;border-top:1.5px solid var(--ink2)}
+.map-notes{display:grid;gap:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.map-notes p{max-width:46em}
+
+/* ---------- просмотр схемы ---------- */
+.zoom{position:fixed;inset:0;z-index:120;background:rgba(11,12,16,.94);display:flex;
+  flex-direction:column;padding:clamp(12px,2vw,24px)}
+.zoom[hidden]{display:none}
+.zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  color:#E7E7E4;font-size:13px;margin-bottom:10px}
+.zoom-bar button{height:40px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.3);
+  background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.zoom-bar button:hover{background:rgba(230,0,18,.9);border-color:transparent}
+.zoom-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.zoom-scroll img{display:block;max-width:none;width:1600px;height:auto;margin:0 auto}
+@media (max-width:900px){.zoom-scroll img{width:1100px}}
+
+/* ---------- документы ---------- */
+.legal{max-width:76ch}
+.legal-upd{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
+  padding-bottom:14px;border-bottom:1px solid var(--line)}
+.legal h2{font-size:clamp(20px,2.1vw,26px);line-height:1.2;letter-spacing:-.01em;
+  font-weight:400;margin:clamp(26px,3vw,38px) 0 12px}
+.legal p{font-size:16.5px;line-height:1.62;color:var(--ink2);margin-bottom:12px}
+.legal ul{display:grid;gap:9px;margin:0 0 16px}
+.legal li{position:relative;padding-left:20px;font-size:16.5px;line-height:1.6;color:var(--ink2)}
+.legal li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;
+  border-radius:50%;background:var(--red)}
+
+/* ---------- контакты и реквизиты ---------- */
+.contacts{gap:14px}
+.contacts li{display:flex;flex-direction:column;gap:2px}
+.contacts li .lbl{margin-bottom:0}
+.contacts li a{align-self:flex-start;border-bottom:1px solid rgba(230,0,18,.4)}
+.contacts li span{font-size:16px;color:var(--ink2)}
+.contacts li a:hover{border-color:var(--red)}
+.requisites{margin-top:clamp(28px,3.4vw,48px);padding-top:clamp(20px,2.4vw,28px);
+  border-top:1px solid var(--line)}
+.requisites h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:400;margin-bottom:14px}
+.requisites ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 28px}
+.requisites li{display:flex;flex-direction:column;gap:3px}
+.requisites li .lbl{margin-bottom:0}
+.requisites li span:last-child{font-size:15px;color:var(--ink2);line-height:1.45}
+
+/* ---------- подвал: контакты и документы ---------- */
+.ftr-touch{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.ftr-touch a{font-size:15px}
+.ftr-tel{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.ftr-addr{font-size:13.5px;color:#9EA1A3;line-height:1.5;max-width:20em}
+.ftr-legal{border-top:1px solid rgba(255,255,255,.12);margin-top:clamp(24px,2.6vw,36px);
+  padding-top:16px}
+.ftr-legal ul{display:flex;flex-wrap:wrap;gap:8px 24px}
+.ftr-legal a{font-size:13px;color:#9EA1A3}
+.ftr-legal a:hover{color:#fff}
+
+/* ---------- уведомление о cookie ---------- */
+.cookie{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:110;
+  width:min(760px,calc(100% - 24px));display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:14px 18px;border-radius:10px;background:#17191C;color:#E7E7E4;
+  box-shadow:0 24px 50px -22px rgba(0,0,0,.6)}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1 1 320px;font-size:13.5px;line-height:1.5;color:#C9CBCB}
+.cookie-act{display:flex;align-items:center;gap:14px}
+.cookie-act a{font-size:13px;color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+.cookie-act a:hover{border-color:#fff}
+
+@media (max-width:900px){
+  .map-foot{grid-template-columns:1fr}
+  .map-hint{right:10px;bottom:10px;height:36px;font-size:12.5px}
+  .ftr-tel{font-size:17px}
+}
+@media (max-width:767px){
+  .cookie{bottom:10px;padding:12px 14px;gap:12px}
+  .cookie p{font-size:12.5px}
+  .cookie-act{width:100%;justify-content:space-between}
+  .legal p,.legal li{font-size:16px}
+  .ribbon-video{object-position:center}
+  .hero-cap{font-size:11.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ribbon::after,.ticker-track{animation:none}
+  .ribbon-video{transition:none}
 }

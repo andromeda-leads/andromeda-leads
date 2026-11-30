@@ -87,16 +87,93 @@
   /* ---------------- лента: параллакс по курсору ---------------- */
   var rib = $('#ribbon');
   if (rib && !reduce && window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
-    var ribImg = $('img', rib);
-    rib.addEventListener('mousemove', function (ev) {
-      var r = rib.getBoundingClientRect();
-      var dx = (ev.clientX - r.left) / r.width - 0.5;
-      var dy = (ev.clientY - r.top) / r.height - 0.5;
-      ribImg.style.transform = 'scale(1.06) translate3d(' + (-dx * 12).toFixed(1) + 'px,' +
-        (-dy * 12).toFixed(1) + 'px,0)';
-    });
-    rib.addEventListener('mouseleave', function () { ribImg.style.transform = ''; });
+    var ribImg = $('img, video', rib);
+    if (ribImg) {
+      rib.addEventListener('mousemove', function (ev) {
+        var r = rib.getBoundingClientRect();
+        var dx = (ev.clientX - r.left) / r.width - 0.5;
+        var dy = (ev.clientY - r.top) / r.height - 0.5;
+        ribImg.style.transform = 'scale(1.06) translate3d(' + (-dx * 12).toFixed(1) + 'px,' +
+          (-dy * 12).toFixed(1) + 'px,0)';
+      });
+      rib.addEventListener('mouseleave', function () { ribImg.style.transform = ''; });
+    }
   }
+
+  /* ---------------- заставка: ролик ---------------- */
+  var video = $('#heroVideo'), playBtn = $('#ribPlay');
+  if (video && playBtn) {
+    if (reduce) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      playBtn.hidden = false;
+    }
+    playBtn.addEventListener('click', function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { });
+      playBtn.hidden = true;
+    });
+    video.addEventListener('play', function () {
+      playBtn.hidden = true;
+      if (rib) rib.classList.remove('is-paused');
+    });
+    video.addEventListener('pause', function () {
+      if (rib) rib.classList.add('is-paused');
+    });
+    video.addEventListener('error', function () {
+      document.documentElement.classList.add('no-video');
+      playBtn.hidden = true;
+    });
+    var pr = video.play();
+    if (pr && pr.catch) pr.catch(function () { playBtn.hidden = false; });
+  }
+
+  /* ---------------- просмотр схемы ---------------- */
+  var zoomTrig = $('[data-zoom]');
+  if (zoomTrig) {
+    var zbox = document.createElement('div');
+    zbox.className = 'zoom';
+    zbox.hidden = true;
+    zbox.innerHTML = '<div class="zoom-bar"><span>Карта обработки обращений · ' +
+      'нажмите Esc, чтобы закрыть</span><button type="button">Закрыть</button></div>' +
+      '<div class="zoom-scroll"><img alt=""></div>';
+    document.body.appendChild(zbox);
+    var zimg = $('.zoom-scroll img', zbox);
+    var zclose = $('.zoom-bar button', zbox);
+    function closeZoom() {
+      zbox.hidden = true;
+      document.body.style.overflow = '';
+    }
+    zoomTrig.addEventListener('click', function () {
+      var src = $('img', zoomTrig);
+      zimg.src = src.dataset.full || src.getAttribute('src');
+      zimg.alt = src.getAttribute('alt') || '';
+      zbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      zclose.focus();
+    });
+    zclose.addEventListener('click', closeZoom);
+    zbox.addEventListener('click', function (ev) { if (ev.target === zbox) closeZoom(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !zbox.hidden) closeZoom();
+    });
+  }
+
+  /* ---------------- уведомление о cookie ---------------- */
+  (function () {
+    var bar = $('#cookieBar'), ok = $('#cookieOk');
+    if (!bar) return;
+    var KEY = 'yarkod_cookie_ok';
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (e) { saved = '1'; }
+    if (!saved) bar.hidden = false;
+    if (ok) {
+      ok.addEventListener('click', function () {
+        bar.hidden = true;
+        try { window.localStorage.setItem(KEY, '1'); } catch (e) { }
+      });
+    }
+  })();
 
   /* ---------------- демо «ИИ-агент» ---------------- */
   var agent = $('[data-panel="agent"]');
