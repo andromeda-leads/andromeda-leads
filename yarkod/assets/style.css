@@ -244,43 +244,6 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 .note{font-size:13.5px;line-height:1.5;color:var(--ink2);border-top:1px dashed #D6D6CF;
   padding-top:12px;min-height:58px}
 
-/* ---------- анимация процесса ---------- */
-.film{position:relative;background:#0E1013;color:#EDEDE8;height:320vh}
-.film-pin{position:sticky;top:0;height:100vh;overflow:hidden}
-.frames{position:absolute;inset:0}
-.frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
-  transition:opacity .7s ease}
-.frame.on{opacity:1}
-.frames::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(14,16,19,.82) 0%,rgba(14,16,19,.35) 34%,
-  rgba(14,16,19,.55) 62%,rgba(14,16,19,.94) 100%)}
-.film-ui{position:absolute;left:0;right:0;bottom:0;z-index:2;max-width:var(--maxw);
-  margin:0 auto;padding:0 var(--pad) clamp(26px,5vh,60px);display:flex;flex-direction:column;
-  gap:12px}
-.film-ui .mark{color:#B9BCBE}
-.film-ui .mark i{background:var(--red)}
-.film-ui h2{font-size:clamp(28px,3.4vw,52px);line-height:1.02;letter-spacing:-.02em;
-  font-weight:400;color:#fff;margin-top:6px}
-.film-sub{font-size:15.5px;color:#A8ABAD;max-width:36em}
-.caps{position:relative;min-height:132px;margin-top:clamp(14px,3vh,32px)}
-.cap{position:absolute;left:0;bottom:0;right:0;opacity:0;transform:translateY(10px);
-  transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.cap.on{opacity:1;transform:none}
-.cap .num{font-size:12px;letter-spacing:.14em;color:var(--red)}
-.cap h3{font-size:clamp(20px,2vw,28px);font-weight:400;color:#fff;margin:6px 0 4px}
-.cap p{font-size:15px;color:#A8ABAD;max-width:34em}
-.film-rail{height:2px;background:rgba(255,255,255,.16);position:relative;margin-top:16px}
-.film-rail i{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);
-  transition:width .12s linear}
-.film-hint{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:#8D9092}
-.wheel{width:13px;height:19px;border:1px solid #6E7174;border-radius:8px;position:relative;
-  display:block}
-.wheel::after{content:"";position:absolute;left:50%;top:4px;width:1.5px;height:4px;
-  background:#B9BCBE;transform:translateX(-50%);animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}
-  100%{opacity:0;transform:translate(-50%,6px)}}
-
 /* ---------- как проходит проект ---------- */
 .psteps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,32px);
   margin-top:clamp(18px,2vw,8px)}
@@ -363,9 +326,68 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
   font-size:12.5px;color:var(--soft)}
 
 /* ---------- появление ---------- */
-.reveal{opacity:0;transform:translateY(22px);
+/* скрываем только когда js заведомо работает: без скрипта текст виден сразу */
+.js .reveal{opacity:0;transform:translateY(22px);
   transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- первый экран внутренней страницы ---------- */
+.phero{padding:clamp(34px,4.6vw,76px) 0 clamp(20px,2.4vw,34px)}
+.phero h1{font-size:clamp(32px,4.4vw,68px);line-height:1.0;letter-spacing:-.02em;
+  font-weight:400;margin-top:16px;max-width:18em}
+.phero .muted{margin-top:16px;font-size:17.5px;line-height:1.5;max-width:40em}
+.crumb{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.crumb a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .16s}
+.crumb a:hover{border-color:var(--ink)}
+.crumb span{color:#C6C6BF}
+
+/* ---------- карточки направлений ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,28px);
+  border:1px solid var(--line);background:#fff;text-decoration:none;min-height:100%;
+  transition:border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
+.card:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 18px 30px -26px rgba(17,17,17,.5)}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.card .n{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.card h3{font-size:clamp(19px,1.4vw,23px);font-weight:700;line-height:1.18;letter-spacing:-.01em}
+.card p{font-size:15px;line-height:1.5;color:var(--ink2)}
+.card .more{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;
+  letter-spacing:.04em;color:var(--muted)}
+.card:hover .more{color:var(--red)}
+.sec-more{margin-top:clamp(20px,2.4vw,30px);font-size:15px}
+.sec-more a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  border-bottom:1px solid rgba(230,0,18,.4);padding-bottom:2px}
+.sec-more a:hover{border-color:var(--red);color:var(--red-a)}
+.sec-more .arr{color:var(--red)}
+.aside-note{margin-top:22px;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:32em}
+.aside-note a{color:var(--ink);border-bottom:1px solid rgba(230,0,18,.4);text-decoration:none}
+.aside-note a:hover{border-color:var(--red)}
+
+/* ---------- путь обращения ---------- */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);
+  margin-top:clamp(22px,2.6vw,36px)}
+.path li{position:relative;border-top:2px solid var(--ink);padding-top:16px}
+.path li::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;
+  background:var(--red);transition:width .9s var(--ease) .1s}
+.path li.in::before{width:100%}
+.path .num{font-size:11.5px;letter-spacing:.14em;color:var(--red)}
+.path h3{font-size:clamp(18px,1.5vw,24px);font-weight:700;line-height:1.2;margin:6px 0 4px;
+  letter-spacing:-.01em}
+.path p{font-size:15px;line-height:1.5;color:var(--ink2);max-width:30em}
+.path-note{margin-top:clamp(20px,2.4vw,30px);font-size:14.5px;line-height:1.55;
+  color:var(--muted);max-width:46em}
+.path-note a{color:var(--ink);border-bottom:1px solid rgba(230,0,18,.4);text-decoration:none}
+.path-note a:hover{border-color:var(--red)}
+
+/* ---------- полоса призыва ---------- */
+.cta-band{background:var(--ink);color:#EDEDE8;padding:clamp(34px,4vw,62px) 0}
+.cta-band .in{display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(20px,3vw,48px);flex-wrap:wrap}
+.cta-band h2{font-size:clamp(24px,2.6vw,42px);line-height:1.05;letter-spacing:-.02em;
+  font-weight:400;max-width:22em}
+.cta-band p{margin-top:12px;font-size:16px;line-height:1.5;color:#A8ABAD;max-width:36em}
 
 /* ---------- адаптив ---------- */
 @media (max-width:1100px){
@@ -386,10 +408,11 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
   .case-text{padding:clamp(22px,4vw,34px) clamp(22px,4vw,34px) 4px}
   .panel{margin:14px}
   .psteps{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:1fr 1fr}
   .band{grid-template-columns:1fr 1fr}
   .band figure:last-child{grid-column:1/-1;aspect-ratio:16/9}
   .ftr-in{grid-template-columns:1fr 1fr}
-  .film{height:280vh}
 }
 @media (max-width:767px){
   body{font-size:16px}
@@ -407,11 +430,11 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
   .kpi-cell b{font-size:22px}
   .form-grid{grid-template-columns:1fr}
   .psteps{grid-template-columns:1fr}
+  .cards,.cards-2,.path{grid-template-columns:1fr}
+  .cta-band .in .btn{width:100%;justify-content:center}
   .band{grid-template-columns:1fr}
   .band figure{aspect-ratio:16/9}
   .ftr-in{grid-template-columns:1fr;gap:26px}
-  .caps{min-height:176px}
-  .film{height:260vh}
   .case-point{font-size:14px}
   .form-foot .btn{width:100%;justify-content:center}
 }
@@ -419,15 +442,6 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
   .pstep::before{width:100%}
-  .film{height:auto}
-  .film-pin{position:relative;height:auto}
-  .frames{position:relative;height:56vh}
-  .film-ui{position:relative;padding-top:32px;padding-bottom:32px}
-  .cap{position:relative;opacity:1;transform:none;margin-top:18px}
-  .cap .num{color:#E60012}
-  .cap h3,.cap p{color:#17191C}
-  .film-ui h2,.film-sub{color:#17191C}
-  .film-ui .mark{color:#6B6E71}
 }

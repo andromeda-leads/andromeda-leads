@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://andromeda-leads.github.io/andromeda-leads/yarkod/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://andromeda-leads.github.io/andromeda-leads/yarkod/uslugi.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://andromeda-leads.github.io/andromeda-leads/yarkod/proekty.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://andromeda-leads.github.io/andromeda-leads/yarkod/o-kompanii.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://andromeda-leads.github.io/andromeda-leads/yarkod/kontakty.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

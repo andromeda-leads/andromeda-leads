@@ -51,9 +51,12 @@
   }
 
   /* ---------------- активный пункт меню ---------------- */
-  var navLinks = $$('#nav a');
+  var navLinks = $$('#nav a').filter(function (a) {
+    return (a.getAttribute('href') || '').charAt(0) === '#';
+  });
   var targets = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
   function markNav() {
+    if (!navLinks.length) return;
     var y = (window.pageYOffset || 0) + window.innerHeight * 0.35;
     var idx = -1;
     targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
@@ -300,31 +303,23 @@
     render(loads0, null);
   }
 
-  /* ---------------- анимация процесса (прокрутка кадров) ---------------- */
-  var film = $('[data-film]');
-  if (film && !reduce) {
-    var frames = $$('.frame', film);
-    var capsEls = $$('.cap', film);
-    var rail = $('[data-rail]', film);
-    var n = frames.length;
-    var cur = -1;
-    function filmUpdate() {
-      var r = film.getBoundingClientRect();
-      var total = film.offsetHeight - window.innerHeight;
-      var p = total > 0 ? (-r.top) / total : 0;
-      p = Math.max(0, Math.min(0.9999, p));
-      var i = Math.min(n - 1, Math.floor(p * n));
-      if (i !== cur) {
-        cur = i;
-        frames.forEach(function (f, k) { f.classList.toggle('on', k === i); });
-        capsEls.forEach(function (c, k) { c.classList.toggle('on', k === i); });
-      }
-      if (rail) rail.style.width = Math.max(2, p * 100).toFixed(1) + '%';
+  /* ---------------- раскрыть направление из ссылки ---------------- */
+  (function () {
+    var h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    var item = document.getElementById(h);
+    if (!item || !item.classList.contains('acc-item')) return;
+    var q = $('.acc-q', item);
+    if (q && item.className.indexOf('open') < 0) {
+      $$('.acc-item', $('[data-acc]') || document).forEach(function (it) {
+        it.classList.remove('open');
+        var b = $('.acc-q', it);
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      item.classList.add('open');
+      q.setAttribute('aria-expanded', 'true');
     }
-    window.addEventListener('scroll', filmUpdate, { passive: true });
-    window.addEventListener('resize', filmUpdate);
-    filmUpdate();
-  }
+  })();
 
   /* ---------------- форма заявки ---------------- */
   var form = $('#leadForm');
