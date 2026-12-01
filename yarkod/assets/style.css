@@ -384,6 +384,20 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 .svc .arr{color:var(--red);transition:transform .18s var(--ease)}
 .svc:hover .arr{transform:translate(2px,2px)}
 
+/* раскрытие в панели направления */
+.svc-more{border-top:1px solid var(--line);margin-top:2px;padding-top:2px}
+.svc-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;
+  padding:10px 0 6px;font-size:13px;letter-spacing:.02em;color:var(--ink2);
+  font-weight:600;transition:color .18s var(--ease)}
+.svc-more summary::-webkit-details-marker{display:none}
+.svc-more summary::marker{content:""}
+.svc-more summary::before{content:"";flex:none;width:0;height:0;
+  border-left:6px solid var(--red);border-top:4.5px solid transparent;
+  border-bottom:4.5px solid transparent;transition:transform .18s var(--ease)}
+.svc-more[open] summary::before{transform:rotate(90deg)}
+.svc-more summary:hover,.svc-more[open] summary{color:var(--red-a)}
+.svc-more p{font-size:13.5px;line-height:1.5;color:var(--ink2);padding:0 0 12px 15px}
+
 /* схема */
 .flow .ng rect{fill:#fff;stroke:#D6D6CF;stroke-width:1.2}
 .flow .nc rect{stroke:var(--red);stroke-width:1.6}
