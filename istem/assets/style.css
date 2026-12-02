@@ -230,7 +230,7 @@ p{margin:0 0 14px}
 .grp-num{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--lime-ink);
   border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px}
 .grp-head h2{font-size:clamp(24px,3vw,36px);margin-bottom:10px}
-.grp-img{margin:0 0 32px;border-radius:18px;overflow:hidden;max-width:960px}
+.grp-img{margin:0 0 32px;border-radius:18px;overflow:hidden;max-width:960px;border:1px solid var(--line);background:#fff}
 .grp-img.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grp-img.pair img{aspect-ratio:1/1}
 .grp-img img{width:100%;aspect-ratio:16/10;object-fit:cover}
