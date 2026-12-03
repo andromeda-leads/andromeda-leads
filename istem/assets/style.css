@@ -321,26 +321,26 @@ p{margin:0 0 14px}
 /* сколково */
 .skv{display:flex;align-items:center;gap:12px;margin-top:18px}
 .skv span{font-size:13px;color:var(--muted);letter-spacing:.02em}
-.skv.dark span{color:#B9CDB2}
+.skv.dark span{color:#5E6E63}
 
 /* служебные обёртки */
 .rd-side{padding-top:6px}
 .sec-split-photo,.sec-split-form{}
 .sec 
 /* подвал */
-.foot{background:var(--dark2);color:#DDEAD4;padding:64px 0 26px;font-size:15px}
+.foot{background:#F6F7EF;color:#1E4A33;border-top:1px solid var(--line);padding:56px 0 24px;font-size:15px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
-.foot h4{color:#FFFFFF;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
-.foot a:hover{color:var(--lime)}
-.foot-col p{font-size:14.5px;color:#D2E0C8;line-height:1.6}
-.foot-col a{display:block;font-size:14.5px;padding:4px 0;color:#EDF4E7}
+.foot h4{color:#163B27;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.foot a:hover{color:#4C7A12}
+.foot-col p{font-size:14.5px;color:#33463B;line-height:1.6}
+.foot-col a{display:block;font-size:14.5px;padding:4px 0;color:#1E4A33}
 .foot-brand img{margin-bottom:16px}
 .foot-brand .btn{margin-top:18px}
-.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
-  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#BCCDB4}
+.foot-bottom{margin-top:44px;padding-top:22px;border-top:1px solid #DCE3D6;
+  display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:#47604F}
 .foot-bottom .req{max-width:74ch;line-height:1.5}
 .foot-bottom .docs{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.foot-bottom .docs a{color:#BCCDB4}
+.foot-bottom .docs a{color:#47604F}
 .foot-bottom .docs a:hover{color:var(--lime)}
 
 /* появление */
