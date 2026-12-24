@@ -1,4 +1,4 @@
-/* ЯРКОД - визуальная концепция: акцент #E60012, графит #17191C,
+/* Сайт компании - визуальная концепция: акцент #E60012, графит #17191C,
    светло-серый #F3F3F0, тонкие линии, крупная типографика Arial/Helvetica */
 
 :root{
@@ -676,6 +676,15 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
 .card-line{border-left:2px solid var(--red)}
 .sec-dash{border-top:1px dashed var(--line2)}
 
+.price-list{border-top:1px solid var(--line)}
+.price-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;
+  align-items:baseline;padding:clamp(16px,1.7vw,22px) 0;border-bottom:1px solid var(--line)}
+.price-list .nm{font-size:clamp(17px,1.5vw,22px);line-height:1.25;letter-spacing:-.01em}
+.price-list .sum{font-size:clamp(17px,1.5vw,22px);font-weight:700;white-space:nowrap;
+  font-variant-numeric:tabular-nums;color:var(--red)}
+.price-note{margin-top:clamp(16px,1.8vw,24px);font-size:14.5px;line-height:1.5;
+  color:var(--muted);max-width:54em}
+
 @media (max-width:1100px){.cards-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.job{grid-template-columns:1fr;gap:18px}}
 @media (max-width:767px){
@@ -683,4 +692,5 @@ h1{font-size:clamp(44px,6.2vw,96px);line-height:.95;letter-spacing:-.035em;font-
   .tasks-list a{grid-template-columns:26px 1fr 18px;font-size:16px}
   .stage-list li{grid-template-columns:36px 1fr}
   .job-meta div{grid-template-columns:1fr;gap:2px}
+  .price-list li{grid-template-columns:1fr;gap:2px}
 }
